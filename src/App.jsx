@@ -1,14 +1,15 @@
 import { useState, useEffect} from "react";
 import "./index.css";
+import Login from "./login"
 
 export default function App(){
   const[purpose, setPurpose]=useState("")
-
   const[month, setMonth]=useState("")
   const [date, setDate] = useState("");
 const [amount, setAmount] = useState("");
 const[source, setSource] =useState("")
 const[exchange, setExchange] =useState("")
+const[isLoggedIn, setIsLoggedIn]=useState(false)
 const [amounts, setAmounts]=useState(
   JSON.parse(localStorage.getItem("amounts"))||[]
 )
@@ -46,6 +47,9 @@ useEffect(()=>{
 },
 [])
 
+if(!isLoggedIn){
+  return<Login setIsLoggedIn ={setIsLoggedIn}/>
+}
   return(
 
   <>
@@ -138,112 +142,4 @@ onChange={(event)=>setAmount(event.target.value)} required
 
   )
 
-}
-
-
-
-// ______________________________________________________________________________________
-// This is a loginPage
-// ______________________________________________________________________________________
-
-function LoginPage() {
-  const [name, setName] = useState("");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [nameError, setNameError] = useState("");
-  const [passwordError, setPasswordError] = useState("");
-  const [usernameError, setUsernameError] = useState("");
-  const [loginWin, setLoginWin] = useState("");
-  const [loginFail, setLoginFail] = useState("");
-  const[email, setEmail]=useState("")
-
-  const loginUser = () => {
-    if (validation() === true) {
-      login();
-    }
-  };
-
-  const validation = () => {
-    setNameError("");
-    setUsernameError("");
-    setPasswordError("");
-    if (name === "") {
-      setNameError("A name is required");
-      return false;
-    }
-    if (username === "") {
-      setUsernameError("A Surname is required");
-      return false;
-    }
-    if (password === "") {
-      setPasswordError("A Password is required");
-      return false;
-    }
-    return true;
-  };
-
-  function login() {
-    setLoginFail("");
-    setLoginWin("");
-    if (username === "phila" && password === "1992") {
-      setLoginWin(`Welcome ${name}, loging in...`);
-    } else {
-      setLoginFail(`Sorry ${name}, wrong credentials`);
-      return false;
-    }
-  }
-
-  return (
-    <>
-      <div className="headings">
-        <h1 style={{color:"wheat"}}>The Saving NoteBook</h1>
-      </div>
-
-      <div className="box">
-        <h2>Keep track of your savings</h2>
-        <h3 style={{color:"blueviolet"}}>Enter your details to login</h3>
-        <label>Name</label>
-        <input
-          type="text"
-          placeholder="Enter your Name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
- <p style={{ color: "red", fontStyle: "italic" }}>{nameError} </p>
-
-         <label>Email</label>
-        <input
-          type="email"
-          placeholder="Enter your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-            required
-        />
-       
-
-        <label>Username/s</label>
-        <input
-          type="text"
-          placeholder="Enter your Username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-
-        <p style={{ color: "red", fontStyle: "italic" }}>{usernameError} </p>
-        <label>Password</label>
-        <input
-          type="password"
-          placeholder="Enter your Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        
-        />
-        <p style={{ color: "red", fontStyle: "italic" }}>{passwordError} </p>
-
-        <button onClick={loginUser}>Login</button>
-        <p style={{ color: "green" }}>{loginWin}</p>
-        <p style={{ color: "red", fontStyle: "italic" }}>{loginFail} </p>
-      </div>
-    </>
-  );
 }

@@ -67,6 +67,7 @@ legend{
 table,td,th,tr{
   border-collapse: collapse;
   border: 1px solid salmon;
+  padding: 10px;
 }
 #delBtn{
   background-color: red;

@@ -1,0 +1,16 @@
+.box{
+    width: 110%;
+    max-width: 800px;
+    margin: auto;
+    margin-top: 80px;
+    box-sizing: border-box;
+    border: 2px solid palevioletred;
+    border-radius: 10px;
+
+}
+
+.box input{
+    width: 80%;
+    height: 35px;
+    box-sizing: border-box;
+}
